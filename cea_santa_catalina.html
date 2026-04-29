@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>CEA Santa Catalina - Sopachuy</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --azul: #1a3a6b;
+    --azul-claro: #3498db;
+    --dorado: #f0a500;
+    --crema: #f0f4fb;
+    --oscuro: #0d1b2b;
+    --gris: #5a6a7a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Lato', sans-serif; background: var(--crema); min-height: 100vh; }
+
+  .topbar {
+    background: var(--azul);
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .topbar a { color: white; text-decoration: none; font-size: 22px; }
+  .topbar span { color: white; font-size: 14px; font-weight: 700; }
+
+  .hero {
+    position: relative;
+    height: 240px;
+    overflow: hidden;
+  }
+  .hero img {
+    width: 100%; height: 100%;
+    object-fit: cover; display: block;
+  }
+  .hero-placeholder {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, #0d1b2b 0%, #1a3a6b 60%, #3498db 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 80px;
+  }
+  .hero-overlay {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(13,27,43,0.88));
+    padding: 30px 20px 18px;
+  }
+  .hero-overlay h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px; color: white; font-weight: 900; line-height: 1.2;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  }
+  .hero-overlay p { color: var(--dorado); font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; margin-top: 4px; font-weight: 700; }
+
+  .contenido { padding: 22px 18px; max-width: 480px; margin: 0 auto; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .chip { background: #d4e4f7; color: var(--azul); font-size: 11px; font-weight: 700; padding: 5px 12px; border-radius: 20px; }
+
+  .seccion {
+    background: white; border-radius: 16px; padding: 18px; margin-bottom: 16px;
+    box-shadow: 0 3px 16px rgba(26,58,107,0.09); border-left: 4px solid var(--azul);
+  }
+  .seccion h2 { font-family: 'Playfair Display', serif; font-size: 16px; color: var(--oscuro); margin-bottom: 10px; }
+  .seccion p { font-size: 13.5px; color: var(--gris); line-height: 1.65; }
+
+  .datos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+  .dato { background: white; border-radius: 14px; padding: 16px 14px; text-align: center; box-shadow: 0 3px 14px rgba(26,58,107,0.09); }
+  .dato .icono { font-size: 28px; margin-bottom: 6px; }
+  .dato .valor { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--azul); font-weight: 700; }
+  .dato .etiqueta { font-size: 11px; color: var(--gris); margin-top: 2px; }
+
+  .galeria { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+  .galeria img { width: 100%; height: 110px; object-fit: cover; border-radius: 12px; display: block; }
+  .foto-placeholder { width: 100%; height: 110px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 36px; background: linear-gradient(135deg, #c4d8f0, #e8f0fb); }
+
+  /* LISTA PROGRAMAS */
+  .programa-lista { list-style: none; }
+  .programa-lista li {
+    padding: 10px 0;
+    border-bottom: 1px solid #eef2f8;
+    font-size: 13.5px;
+    color: var(--gris);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .programa-lista li:last-child { border-bottom: none; }
+  .programa-lista li .bul { font-size: 18px; }
+
+  .contacto { background: var(--oscuro); border-radius: 16px; padding: 20px 18px; margin-bottom: 30px; }
+  .contacto h2 { font-family: 'Playfair Display', serif; color: white; font-size: 15px; margin-bottom: 14px; }
+  .contacto-item { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .contacto-item .ico { font-size: 18px; }
+  .contacto-item span { color: rgba(255,255,255,0.75); font-size: 13px; }
+  .contacto-item strong { color: white; }
+
+  .btn-regresar { display: block; text-align: center; background: var(--azul); color: white; padding: 14px; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 14px; margin-bottom: 24px; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="index.html">←</a>
+  <span>CEA Santa Catalina</span>
+</div>
+
+<div class="hero">
+  <img
+    src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Iglesia_de_Santa_Catalina_de_Siena%2C_Sopachuy%2C_Bolivia.JPG/800px-Iglesia_de_Santa_Catalina_de_Siena%2C_Sopachuy%2C_Bolivia.JPG"
+    onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+    alt="Santa Catalina Sopachuy">
+  <div class="hero-placeholder" style="display:none;">📚</div>
+  <div class="hero-overlay">
+    <h1>Centro de Educación<br>Alternativa Santa Catalina</h1>
+    <p>Sopachuy · Chuquisaca · Bolivia</p>
+  </div>
+</div>
+
+<div class="contenido">
+
+  <div class="chips">
+    <span class="chip">📖 Educación Alternativa</span>
+    <span class="chip">👨‍👩‍👧 Jóvenes y Adultos</span>
+    <span class="chip">🌙 Turnos Flexibles</span>
+  </div>
+
+  <div class="seccion">
+    <h2>🏫 Sobre la institución</h2>
+    <p>El <strong>CEA Santa Catalina</strong> es el Centro de Educación Alternativa del municipio de Sopachuy. Atiende a jóvenes y adultos que por diversas razones no pudieron continuar sus estudios en la educación regular. Ofrece una oportunidad de superación personal y profesional sin importar la edad.</p>
+  </div>
+
+  <div class="datos">
+    <div class="dato">
+      <div class="icono">🌙</div>
+      <div class="valor">Noche</div>
+      <div class="etiqueta">Turno principal</div>
+    </div>
+    <div class="dato">
+      <div class="icono">📜</div>
+      <div class="valor">Bachiller</div>
+      <div class="etiqueta">Título que otorga</div>
+    </div>
+    <div class="dato">
+      <div class="icono">👤</div>
+      <div class="valor">+15 años</div>
+      <div class="etiqueta">Edad mínima</div>
+    </div>
+    <div class="dato">
+      <div class="icono">🗓️</div>
+      <div class="valor">Flexible</div>
+      <div class="etiqueta">Modalidad</div>
+    </div>
+  </div>
+
+  <div class="seccion">
+    <h2>🎯 Misión</h2>
+    <p>Brindar oportunidades de educación alternativa y permanente a jóvenes y adultos del municipio de Sopachuy, promoviendo el desarrollo personal, la formación para el trabajo y la participación activa en la sociedad.</p>
+  </div>
+
+  <div class="seccion">
+    <h2>📋 Programas y Áreas</h2>
+    <ul class="programa-lista">
+      <li><span class="bul">📐</span> Matemáticas y Ciencias Básicas</li>
+      <li><span class="bul">📝</span> Lenguaje y Comunicación</li>
+      <li><span class="bul">🌍</span> Ciencias Sociales y Ciudadanía</li>
+      <li><span class="bul">💼</span> Educación para el Trabajo</li>
+      <li><span class="bul">💻</span> Informática Básica</li>
+      <li><span class="bul">🌱</span> Educación Ambiental</li>
+    </ul>
+  </div>
+
+  <div class="galeria">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Iglesia_de_Santa_Catalina_de_Siena%2C_Sopachuy%2C_Bolivia.JPG/400px-Iglesia_de_Santa_Catalina_de_Siena%2C_Sopachuy%2C_Bolivia.JPG"
+      onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" alt="Sopachuy">
+    <div class="foto-placeholder" style="display:none;">⛪</div>
+
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Sopachuy_chuquisaca.jpg/400px-Sopachuy_chuquisaca.jpg"
+      onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" alt="Sopachuy">
+    <div class="foto-placeholder" style="display:none;">🏔️</div>
+  </div>
+
+  <div class="seccion">
+    <h2>🌟 ¿Por qué estudiar aquí?</h2>
+    <p>
+      ✅ Horarios flexibles compatibles con el trabajo<br><br>
+      ✅ Docentes comprometidos y capacitados<br><br>
+      ✅ Certificación reconocida por el Estado Boliviano<br><br>
+      ✅ Ambiente inclusivo y de respeto mutuo<br><br>
+      ✅ Gratuito para todos los estudiantes
+    </p>
+  </div>
+
+  <div class="contacto">
+    <h2>📍 Información de Contacto</h2>
+    <div class="contacto-item">
+      <span class="ico">📌</span>
+      <span>Municipio de Sopachuy, <strong>Chuquisaca, Bolivia</strong></span>
+    </div>
+    <div class="contacto-item">
+      <span class="ico">🕐</span>
+      <span>Lunes a Sábado · <strong>Turno Noche</strong></span>
+    </div>
+    <div class="contacto-item">
+      <span class="ico">🏛️</span>
+      <span>Dependencia: <strong>Dirección Distrital Sopachuy</strong></span>
+    </div>
+    <div class="contacto-item">
+      <span class="ico">🙏</span>
+      <span>Nombre: <strong>Santa Catalina de Siena</strong></span>
+    </div>
+  </div>
+
+  <a href="index.html" class="btn-regresar">← Volver al Menú Principal</a>
+
+</div>
+</body>
+</html>

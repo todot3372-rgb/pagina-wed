@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Instituciones Educativas - Sopachuy</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde: #1a6b3c;
+    --verde-claro: #2ecc71;
+    --dorado: #f0a500;
+    --crema: #fdf6ec;
+    --oscuro: #0d2b1a;
+    --gris: #6b7c6e;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--crema);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, var(--oscuro) 0%, var(--verde) 100%);
+    color: white;
+    text-align: center;
+    padding: 36px 20px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -40px; left: -40px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: rgba(240,165,0,0.12);
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -30px; right: -30px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: rgba(46,204,113,0.10);
+  }
+  .header .escudo {
+    font-size: 52px;
+    margin-bottom: 10px;
+    display: block;
+    animation: flotar 3s ease-in-out infinite;
+  }
+  @keyframes flotar {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    line-height: 1.3;
+  }
+  .header p {
+    font-size: 13px;
+    color: var(--dorado);
+    margin-top: 6px;
+    font-weight: 300;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* SUBTÍTULO */
+  .seccion-titulo {
+    text-align: center;
+    padding: 28px 20px 10px;
+  }
+  .seccion-titulo h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--verde);
+    font-weight: 700;
+  }
+  .seccion-titulo .linea {
+    width: 60px;
+    height: 3px;
+    background: var(--dorado);
+    margin: 10px auto 0;
+    border-radius: 2px;
+  }
+
+  /* CARDS */
+  .cards {
+    padding: 18px 16px 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+  .card {
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 6px 28px rgba(26,107,60,0.13);
+    text-decoration: none;
+    display: block;
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+    position: relative;
+    border: 1.5px solid rgba(26,107,60,0.08);
+  }
+  .card:active { transform: scale(0.97); box-shadow: 0 2px 10px rgba(26,107,60,0.10); }
+  .card-imagen {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    display: block;
+  }
+  .card-imagen-placeholder {
+    width: 100%;
+    height: 170px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 60px;
+  }
+  .card-1 .card-imagen-placeholder { background: linear-gradient(135deg, #1a6b3c, #2ecc71); }
+  .card-2 .card-imagen-placeholder { background: linear-gradient(135deg, #1a3a6b, #3498db); }
+  .card-3 .card-imagen-placeholder { background: linear-gradient(135deg, #6b1a1a, #e74c3c); }
+  .card-cuerpo {
+    padding: 18px 20px 20px;
+  }
+  .card-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+  }
+  .badge-verde { background: #e8f8f0; color: var(--verde); }
+  .badge-azul { background: #e8f0f8; color: #1a3a6b; }
+  .badge-rojo { background: #f8e8e8; color: #6b1a1a; }
+  .card-cuerpo h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    color: var(--oscuro);
+    font-weight: 700;
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+  .card-cuerpo p {
+    font-size: 12.5px;
+    color: var(--gris);
+    line-height: 1.5;
+    margin-bottom: 14px;
+  }
+  .card-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--verde);
+    color: white;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+  .card-2 .card-btn { background: #1a3a6b; }
+  .card-3 .card-btn { background: #8b1a1a; }
+  .card-btn span { font-size: 18px; }
+
+  /* FOOTER */
+  .footer {
+    background: var(--oscuro);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 20px;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+  }
+  .footer strong { color: var(--dorado); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <span class="escudo">🏫</span>
+  <h1>Instituciones Educativas<br>de Sopachuy</h1>
+  <p>Municipio de Sopachuy · Bolivia</p>
+</div>
+
+<div class="seccion-titulo">
+  <h2>Selecciona una Institución</h2>
+  <div class="linea"></div>
+</div>
+
+<div class="cards">
+
+  <!-- UE 25 DE MAYO -->
+  <a href="ue25mayo.html" class="card card-1">
+    <img class="card-imagen"
+      src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/School_in_Bolivia.jpg/800px-School_in_Bolivia.jpg"
+      onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+      alt="UE 25 de Mayo">
+    <div class="card-imagen-placeholder" style="display:none;">🏛️</div>
+    <div class="card-cuerpo">
+      <span class="card-badge badge-verde">Unidad Educativa</span>
+      <h3>UE 25 de Mayo</h3>
+      <p>Formando generaciones con valores, excelencia académica y compromiso con Bolivia.</p>
+      <div class="card-btn">
+        <span>Ver institución</span>
+        <span>→</span>
+      </div>
+    </div>
+  </a>
+
+  <!-- CEA SANTA CATALINA -->
+  <a href="cea_santa_catalina.html" class="card card-2">
+    <img class="card-imagen"
+      src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Iglesia_de_Santa_Catalina_de_Siena%2C_Sopachuy%2C_Bolivia.JPG/800px-Iglesia_de_Santa_Catalina_de_Siena%2C_Sopachuy%2C_Bolivia.JPG"
+      onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+      alt="CEA Santa Catalina">
+    <div class="card-imagen-placeholder" style="display:none;">📚</div>
+    <div class="card-cuerpo">
+      <span class="card-badge badge-azul">Centro de Educación Alternativa</span>
+      <h3>CEA Santa Catalina</h3>
+      <p>Educación alternativa para jóvenes y adultos. Aprendizaje sin límites de edad.</p>
+      <div class="card-btn">
+        <span>Ver institución</span>
+        <span>→</span>
+      </div>
+    </div>
+  </a>
+
+  <!-- GAIE -->
+  <a href="gaie.html" class="card card-3">
+    <div class="card-imagen-placeholder">♿</div>
+    <div class="card-cuerpo">
+      <span class="card-badge badge-rojo">Centro de Educación Especial</span>
+      <h3>GAIE — Centro de Educación Especial</h3>
+      <p>Atención especializada e inclusión educativa para niños y jóvenes con necesidades especiales.</p>
+      <div class="card-btn">
+        <span>Ver institución</span>
+        <span>→</span>
+      </div>
+    </div>
+  </a>
+
+</div>
+
+<div class="footer">
+  Municipio de Sopachuy · Chuquisaca · <strong>Bolivia</strong><br>
+  Dirección Distrital de Educación
+</div>
+
+</body>
+</html>

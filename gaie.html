@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>GAIE - Centro de Educación Especial - Sopachuy</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rojo: #8b1a1a;
+    --rojo-claro: #e74c3c;
+    --dorado: #f0a500;
+    --crema: #fbf0f0;
+    --oscuro: #2b0d0d;
+    --gris: #7a5a5a;
+    --naranja: #e8891a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Lato', sans-serif; background: var(--crema); min-height: 100vh; }
+
+  .topbar {
+    background: var(--rojo);
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .topbar a { color: white; text-decoration: none; font-size: 22px; }
+  .topbar span { color: white; font-size: 14px; font-weight: 700; }
+
+  .hero {
+    position: relative;
+    height: 240px;
+    overflow: hidden;
+  }
+  .hero-placeholder {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, #2b0d0d 0%, #8b1a1a 60%, #e74c3c 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 80px;
+  }
+  .hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hero-overlay {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(43,13,13,0.88));
+    padding: 30px 20px 18px;
+  }
+  .hero-overlay h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; color: white; font-weight: 900; line-height: 1.2;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  }
+  .hero-overlay p { color: var(--dorado); font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; margin-top: 4px; font-weight: 700; }
+
+  .contenido { padding: 22px 18px; max-width: 480px; margin: 0 auto; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .chip { background: #f7d9d9; color: var(--rojo); font-size: 11px; font-weight: 700; padding: 5px 12px; border-radius: 20px; }
+
+  /* BANNER INCLUSIÓN */
+  .banner-inclusion {
+    background: linear-gradient(135deg, var(--rojo), var(--naranja));
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 16px;
+    text-align: center;
+    color: white;
+  }
+  .banner-inclusion .big { font-size: 40px; margin-bottom: 8px; }
+  .banner-inclusion h3 { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 900; margin-bottom: 6px; }
+  .banner-inclusion p { font-size: 12.5px; opacity: 0.9; line-height: 1.5; }
+
+  .seccion {
+    background: white; border-radius: 16px; padding: 18px; margin-bottom: 16px;
+    box-shadow: 0 3px 16px rgba(139,26,26,0.09); border-left: 4px solid var(--rojo);
+  }
+  .seccion h2 { font-family: 'Playfair Display', serif; font-size: 16px; color: var(--oscuro); margin-bottom: 10px; }
+  .seccion p { font-size: 13.5px; color: var(--gris); line-height: 1.65; }
+
+  .datos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+  .dato { background: white; border-radius: 14px; padding: 16px 14px; text-align: center; box-shadow: 0 3px 14px rgba(139,26,26,0.09); }
+  .dato .icono { font-size: 28px; margin-bottom: 6px; }
+  .dato .valor { font-family: 'Playfair Display', serif; font-size: 17px; color: var(--rojo); font-weight: 700; }
+  .dato .etiqueta { font-size: 11px; color: var(--gris); margin-top: 2px; }
+
+  /* SERVICIOS */
+  .servicios { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+  .servicio {
+    background: white;
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    box-shadow: 0 3px 12px rgba(139,26,26,0.08);
+  }
+  .servicio .s-ico { font-size: 32px; flex-shrink: 0; }
+  .servicio h4 { font-size: 14px; color: var(--oscuro); font-weight: 700; margin-bottom: 3px; }
+  .servicio p { font-size: 12px; color: var(--gris); line-height: 1.5; }
+
+  .galeria { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+  .galeria img { width: 100%; height: 110px; object-fit: cover; border-radius: 12px; display: block; }
+  .foto-placeholder { width: 100%; height: 110px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 36px; background: linear-gradient(135deg, #f0c4c4, #fbeeee); }
+
+  .contacto { background: var(--oscuro); border-radius: 16px; padding: 20px 18px; margin-bottom: 30px; }
+  .contacto h2 { font-family: 'Playfair Display', serif; color: white; font-size: 15px; margin-bottom: 14px; }
+  .contacto-item { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .contacto-item .ico { font-size: 18px; }
+  .contacto-item span { color: rgba(255,255,255,0.75); font-size: 13px; }
+  .contacto-item strong { color: white; }
+
+  /* FRASE */
+  .frase {
+    background: #fff8f0;
+    border: 2px solid var(--dorado);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+  .frase p { font-family: 'Playfair Display', serif; font-size: 15px; color: var(--oscuro); font-style: italic; line-height: 1.6; }
+  .frase small { font-size: 11px; color: var(--gris); margin-top: 6px; display: block; }
+
+  .btn-regresar { display: block; text-align: center; background: var(--rojo); color: white; padding: 14px; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 14px; margin-bottom: 24px; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="index.html">←</a>
+  <span>GAIE — Educación Especial</span>
+</div>
+
+<div class="hero">
+  <img
+    src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Sopachuy_chuquisaca.jpg/800px-Sopachuy_chuquisaca.jpg"
+    onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+    alt="Sopachuy">
+  <div class="hero-placeholder" style="display:none;">♿</div>
+  <div class="hero-overlay">
+    <h1>Centro de Educación<br>Especial GAIE</h1>
+    <p>Sopachuy · Chuquisaca · Bolivia</p>
+  </div>
+</div>
+
+<div class="contenido">
+
+  <div class="chips">
+    <span class="chip">♿ Educación Especial</span>
+    <span class="chip">💛 Inclusión</span>
+    <span class="chip">🤝 Atención Especializada</span>
+  </div>
+
+  <div class="banner-inclusion">
+    <div class="big">💛</div>
+    <h3>Todos merecen aprender</h3>
+    <p>El GAIE trabaja para garantizar el derecho a la educación de niños y jóvenes con necesidades educativas especiales en el municipio de Sopachuy.</p>
+  </div>
+
+  <div class="seccion">
+    <h2>🏫 Sobre la institución</h2>
+    <p>El <strong>GAIE (Centro de Educación Especial)</strong> es la institución dedicada a brindar atención educativa especializada a niños, niñas y jóvenes con diferentes capacidades del municipio de Sopachuy. Con un enfoque inclusivo y humano, trabaja para que cada estudiante desarrolle su máximo potencial.</p>
+  </div>
+
+  <div class="datos">
+    <div class="dato">
+      <div class="icono">👶</div>
+      <div class="valor">Temprana</div>
+      <div class="etiqueta">Atención temprana</div>
+    </div>
+    <div class="dato">
+      <div class="icono">🧠</div>
+      <div class="valor">Integral</div>
+      <div class="etiqueta">Enfoque educativo</div>
+    </div>
+    <div class="dato">
+      <div class="icono">👨‍⚕️</div>
+      <div class="valor">Esp.</div>
+      <div class="etiqueta">Docentes especializados</div>
+    </div>
+    <div class="dato">
+      <div class="icono">🌈</div>
+      <div class="valor">Inclusión</div>
+      <div class="etiqueta">Filosofía institucional</div>
+    </div>
+  </div>
+
+  <div class="seccion">
+    <h2>🎯 Misión</h2>
+    <p>Garantizar el acceso a una educación de calidad, equitativa e inclusiva para niños y jóvenes con necesidades educativas especiales, promoviendo su desarrollo integral, autonomía y participación plena en la sociedad.</p>
+  </div>
+
+  <!-- Servicios -->
+  <div class="servicios">
+    <div class="servicio">
+      <span class="s-ico">🧩</span>
+      <div>
+        <h4>Atención Psicopedagógica</h4>
+        <p>Evaluación y apoyo personalizado para cada estudiante según sus necesidades específicas.</p>
+      </div>
+    </div>
+    <div class="servicio">
+      <span class="s-ico">🗣️</span>
+      <div>
+        <h4>Terapia de Lenguaje</h4>
+        <p>Desarrollo de habilidades comunicativas y expresivas en los estudiantes.</p>
+      </div>
+    </div>
+    <div class="servicio">
+      <span class="s-ico">🎨</span>
+      <div>
+        <h4>Actividades Artísticas y Recreativas</h4>
+        <p>Arte, música y deporte como herramientas de desarrollo y bienestar emocional.</p>
+      </div>
+    </div>
+    <div class="servicio">
+      <span class="s-ico">👨‍👩‍👦</span>
+      <div>
+        <h4>Orientación Familiar</h4>
+        <p>Apoyo y guía a las familias para acompañar el proceso educativo en el hogar.</p>
+      </div>
+    </div>
+    <div class="servicio">
+      <span class="s-ico">💼</span>
+      <div>
+        <h4>Formación para la Vida</h4>
+        <p>Habilidades prácticas de autonomía, trabajo y convivencia social.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="galeria">
+    <div class="foto-placeholder">🌈</div>
+    <div class="foto-placeholder">🤝</div>
+  </div>
+
+  <div class="frase">
+    <p>"Cada niño es único, cada aprendizaje es un logro, cada sonrisa es una victoria."</p>
+    <small>— Filosofía GAIE, Centro de Educación Especial</small>
+  </div>
+
+  <div class="seccion">
+    <h2>🌟 Valores Institucionales</h2>
+    <p>
+      💛 <strong>Respeto</strong> a la diversidad y diferencia<br><br>
+      🤝 <strong>Solidaridad</strong> y trabajo en equipo<br><br>
+      🌱 <strong>Paciencia</strong> y amor en cada proceso<br><br>
+      💪 <strong>Perseverancia</strong> ante cada desafío<br><br>
+      🌈 <strong>Inclusión</strong> como derecho fundamental
+    </p>
+  </div>
+
+  <div class="contacto">
+    <h2>📍 Información de Contacto</h2>
+    <div class="contacto-item">
+      <span class="ico">📌</span>
+      <span>Municipio de Sopachuy, <strong>Chuquisaca, Bolivia</strong></span>
+    </div>
+    <div class="contacto-item">
+      <span class="ico">🕐</span>
+      <span>Lunes a Viernes · <strong>Turno Mañana</strong></span>
+    </div>
+    <div class="contacto-item">
+      <span class="ico">🏛️</span>
+      <span>Dependencia: <strong>Dirección Distrital Sopachuy</strong></span>
+    </div>
+    <div class="contacto-item">
+      <span class="ico">♿</span>
+      <span>Modalidad: <strong>Educación Especial e Inclusiva</strong></span>
+    </div>
+  </div>
+
+  <a href="index.html" class="btn-regresar">← Volver al Menú Principal</a>
+
+</div>
+</body>
+</html>

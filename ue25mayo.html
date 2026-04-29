@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>UE 25 de Mayo - Sopachuy</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde: #1a6b3c;
+    --verde-claro: #2ecc71;
+    --dorado: #f0a500;
+    --crema: #f4fbf7;
+    --oscuro: #0d2b1a;
+    --gris: #5a7060;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Lato', sans-serif; background: var(--crema); min-height: 100vh; }
+
+  /* TOPBAR */
+  .topbar {
+    background: var(--verde);
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .topbar a {
+    color: white;
+    text-decoration: none;
+    font-size: 22px;
+    line-height: 1;
+  }
+  .topbar span {
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    height: 240px;
+    overflow: hidden;
+  }
+  .hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .hero-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #0d2b1a 0%, #1a6b3c 60%, #2ecc71 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 80px;
+  }
+  .hero-overlay {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(13,43,26,0.85));
+    padding: 30px 20px 18px;
+  }
+  .hero-overlay h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: white;
+    font-weight: 900;
+    line-height: 1.2;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  }
+  .hero-overlay p {
+    color: var(--dorado);
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-top: 4px;
+    font-weight: 700;
+  }
+
+  /* CONTENIDO */
+  .contenido {
+    padding: 22px 18px;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  /* CHIPS */
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+  .chip {
+    background: #d4f0e3;
+    color: var(--verde);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+  }
+
+  /* SECCIÓN */
+  .seccion {
+    background: white;
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 3px 16px rgba(26,107,60,0.09);
+    border-left: 4px solid var(--verde);
+  }
+  .seccion h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    color: var(--oscuro);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .seccion p {
+    font-size: 13.5px;
+    color: var(--gris);
+    line-height: 1.65;
+  }
+
+  /* DATOS RÁPIDOS */
+  .datos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .dato {
+    background: white;
+    border-radius: 14px;
+    padding: 16px 14px;
+    text-align: center;
+    box-shadow: 0 3px 14px rgba(26,107,60,0.09);
+  }
+  .dato .icono { font-size: 28px; margin-bottom: 6px; }
+  .dato .valor {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--verde);
+    font-weight: 700;
+  }
+  .dato .etiqueta {
+    font-size: 11px;
+    color: var(--gris);
+    margin-top: 2px;
+  }
+
+  /* GALERÍA */
+  .galeria {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .galeria img {
+    width: 100%;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+  }
+  .galeria .foto-placeholder {
+    width: 100%;
+    height: 110px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    background: linear-gradient(135deg, #c8f0da, #e8faf0);
+  }
+
+  /* CONTACTO */
+  .contacto {
+    background: var(--oscuro);
+    border-radius: 16px;
+    padding: 20px 18px;
+    margin-bottom: 30px;
+  }
+  .contacto h2 {
+    font-family: 'Playfair Display', serif;
+    color: white;
+    font-size: 15px;
+    margin-bottom: 14px;
+  }
+  .contacto-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .contacto-item .ico { font-size: 18px; }
+  .contacto-item span { color: rgba(255,255,255,0.75); font-size: 13px; }
+  .contacto-item strong { color: white; }
+
+  /* BTN REGRESAR */
+  .btn-regresar {
+    display: block;
+    text-align: center;
+    background: var(--verde);
+    color: white;
+    padding: 14px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 24px;
+    letter-spacing: 0.5px;
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="index.html">←</a>
+  <span>UE 25 de Mayo</span>
+</div>
+
+<div class="hero">
+  <img
+    src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Sopachuy_chuquisaca.jpg/800px-Sopachuy_chuquisaca.jpg"
+    onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+    alt="Sopachuy">
+  <div class="hero-placeholder" style="display:none;">🏛️</div>
+  <div class="hero-overlay">
+    <h1>Unidad Educativa<br>25 de Mayo</h1>
+    <p>Sopachuy · Chuquisaca · Bolivia</p>
+  </div>
+</div>
+
+<div class="contenido">
+
+  <div class="chips">
+    <span class="chip">🎓 Educación Regular</span>
+    <span class="chip">📘 Primaria y Secundaria</span>
+    <span class="chip">🏆 Formación en Valores</span>
+  </div>
+
+  <div class="seccion">
+    <h2>🏫 Sobre la institución</h2>
+    <p>La Unidad Educativa <strong>25 de Mayo</strong> es una de las instituciones educativas más emblemáticas del municipio de Sopachuy. Brinda educación de calidad en los niveles de primaria y secundaria, formando ciudadanos con valores éticos, morales y comprometidos con el desarrollo de Bolivia.</p>
+  </div>
+
+  <div class="datos">
+    <div class="dato">
+      <div class="icono">👨‍🏫</div>
+      <div class="valor">Primaria</div>
+      <div class="etiqueta">Nivel educativo</div>
+    </div>
+    <div class="dato">
+      <div class="icono">🎒</div>
+      <div class="valor">Secundaria</div>
+      <div class="etiqueta">Nivel educativo</div>
+    </div>
+    <div class="dato">
+      <div class="icono">📅</div>
+      <div class="valor">Mañana</div>
+      <div class="etiqueta">Turno escolar</div>
+    </div>
+    <div class="dato">
+      <div class="icono">🗺️</div>
+      <div class="valor">Sopachuy</div>
+      <div class="etiqueta">Municipio</div>
+    </div>
+  </div>
+
+  <div class="seccion">
+    <h2>🎯 Misión</h2>
+    <p>Formar estudiantes íntegros con conocimientos científicos, técnicos y humanísticos, fomentando el pensamiento crítico, la creatividad y los valores para contribuir al desarrollo sostenible de su comunidad.</p>
+  </div>
+
+  <div class="seccion">
+    <h2>🌟 Visión</h2>
+    <p>Ser una institución educativa líder en el municipio de Sopachuy, reconocida por la calidad de su enseñanza, la formación en valores y su contribución al progreso social y cultural de Bolivia.</p>
+  </div>
+
+  <!-- Galería con imágenes de escuelas de Bolivia -->
+  <div class="galeria">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/School_in_Bolivia.jpg/400px-School_in_Bolivia.jpg"
+      onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" alt="Aula">
+    <div class="foto-placeholder" style="display:none;">📖</div>
+
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Sopachuy_chuquisaca.jpg/400px-Sopachuy_chuquisaca.jpg"
+      onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" alt="Sopachuy">
+    <div class="foto-placeholder" style="display:none;">🏔️</div>
+  </div>
+
+  <div class="seccion">
+    <h2>📋 Niveles y Áreas</h2>
+    <p>
+      <strong>Nivel Primario:</strong> 1° a 6° de primaria con formación integral.<br><br>
+      <strong>Nivel Secundario:</strong> 1° a 6° de secundaria con bachillerato técnico humanístico.<br><br>
+      <strong>Áreas:</strong> Matemáticas, Lenguaje, Ciencias Naturales, Ciencias Sociales, Educación Física, Arte, Inglés y Valores.
+    </p>
+  </div>
+
+  <div class="contacto">
+    <h2>📍 Información de Contacto</h2>
+    <div class="contacto-item">
+      <span class="ico">📌</span>
+      <span>Municipio de Sopachuy, <strong>Chuquisaca, Bolivia</strong></span>
+    </div>
+    <div class="contacto-item">
+      <span class="ico">🕐</span>
+      <span>Lunes a Viernes · <strong>Turno Mañana</strong></span>
+    </div>
+    <div class="contacto-item">
+      <span class="ico">🏛️</span>
+      <span>Dependencia: <strong>Dirección Distrital Sopachuy</strong></span>
+    </div>
+  </div>
+
+  <a href="index.html" class="btn-regresar">← Volver al Menú Principal</a>
+
+</div>
+</body>
+</html>
